@@ -48,7 +48,7 @@ If you get a generic answer not explicitely describing the Witsy plugins, then t
 Witsy offers the possibility to disable plugins. It also can automatically disable plugins: after having submitted a first prompt, some providers respond with a very specific error message indicating that tools are not supported. In that case, Witsy will automatically disable the plugins and submit the prompt again. You should see an alert indicating so. If you have clicked "Do not show this again", then obviously, you would not be notified anymore. You can nevertheless check if plugins are enabled in the Model Settings panel accessible through this icon: 
 <img width="31" alt="image" src="https://github.com/user-attachments/assets/ae2a6790-2973-4435-8d64-2be5dec78dde" />.
 
-For, instance OpenAI `chatgpt-4o-latest` does not support tools, and OpenAI responds with a `404` error that Witsy is able to take action by disabling the tools, and automatically submitting the request for you.
+For, instance OpenAI `chatgpt-4o-latest` does not support tools, and OpenAI responds with a `404` error that Witsy is able to take action on by disabling the tools, and automatically re-submitting the request for you.
 
 ![SCR-20250320-iiyz](https://github.com/user-attachments/assets/21c6f3b9-c0a8-4b9a-9ce7-a35b770c8bb4)
 

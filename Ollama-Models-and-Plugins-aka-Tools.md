@@ -27,7 +27,7 @@ The only influence Witsy has for that decision to happen is the quality of the d
 
 #### Trigger
 
-In order to tell Witsy to run a tool, the model has to output specific instructions. The exact format of those instructions vary from one vendor to the other (although most comply to the OpenAI specification for that matter). And once again the quality of the training might yield different results here. Specifically with Ollama models, it has been observed that some models may output those instructions as a normal response instead of a `tool_call` instruction. In that case, you may see a JSON block in the response of the model. There is no way for Witsy to know if the model intended to output JSON as a response of it failed to generate the correct instructions and therefore the response of the model would stop there.
+In order to tell Witsy to run a tool, the model has to output specific instructions. The exact format of those instructions vary from one vendor to the other (although most comply to the OpenAI specification for that matter). And once again the quality of the training might yield different results here. Specifically with Ollama models, it has been observed that some models may output those instructions as a normal response instead of a `tool_call` instruction. In that case, you may see a JSON block in the response of the model. There is no way for Witsy to know if the model intended to output a block JSON code as a response or if it failed to generate the correct instructions. Therefore the response of the model would stop there.
 
 #### Leverage
 

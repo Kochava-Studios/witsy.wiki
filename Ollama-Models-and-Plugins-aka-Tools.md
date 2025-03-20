@@ -12,7 +12,7 @@ The first thing to check is that you are using a model that has been trained to 
 
 ### There is always a "but..."
 
-But despite some Ollama models being advertised as being able to use tools, models are able to do that with more or less success based on the quality on their training, and their inherent capabilities (linked to their size most notably).
+But despite some Ollama models being advertised as being able to use tools, models are able to do that with more or less success based on the quality of their training, and their inherent capabilities (linked to their size most notably).
 
 In order to use a tool, a model has to be able to do three things:
 1. Decide to use a tool

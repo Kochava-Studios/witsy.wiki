@@ -41,7 +41,7 @@ The first thing is to ask which tools does it have access to. Below is the respo
 
 <img width="342" alt="SCR-20250320-hxcv" src="https://github.com/user-attachments/assets/cb333ced-4c20-47ed-81c8-9dae9cd91106" />
 
-If you get a generic answer not explicitly describing the Witsy plugins, then the model does not "see" the tools. **Some models just don't see the tools even they are provided and do not give any indication they can't make use of them.**
+If you get a generic answer not explicitly describing the Witsy plugins, then the model does not "see" the tools. **Some models just don't see the tools they are provided and do not give any indication they can't make use of them.**
 
 To understand what is going on, you can:
 

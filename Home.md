@@ -1,1 +1,5 @@
-Welcome to the witsy wiki!
+Welcome to the Witsy wiki!
+
+Contents:
+
+* [Ollama Models and Plugins aka Tools](https://github.com/nbonamy/witsy/wiki/Ollama-Models-and-Plugins-aka-Tools)

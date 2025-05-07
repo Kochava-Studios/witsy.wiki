@@ -6,7 +6,7 @@ You should be able to diagnose this by clicking the ❌ icon or check the log fi
 
 <img width="414" alt="image" src="https://github.com/user-attachments/assets/1a2e0756-17bd-457b-90a9-4984ecd57e06" />
 
-To check the log file, open a `Terminal` window and `cd ~/Library/Logs/Witsy/`. Here you should see the `main.log` file and you should be able to see a line such as:
+To check the log file, open a `Terminal` window and `cd ~/Library/Logs/Witsy/` (`cd ~/.config/Witsy/logs` on Linux). Here you should see the `main.log` file and you should be able to see a line such as:
 
 ```log
 [2025-04-27 09:25:16.440] [error] Failed to connect to MCP server bunx index.js: Error: spawn bunx ENOENT
@@ -36,7 +36,8 @@ If you see an empty line it means than `bunx` is not accessible in your `PATH` a
 Not that we know the location of `bunx` we need to check if this location is visible to Witsy. In the same terminal window, type the following command:
 
 ```
-grep 'Fixing PATH' ~/Library/Logs/Witsy/main.log | tail -1
+macOS: grep 'Fixing PATH' ~/Library/Logs/Witsy/main.log | tail -1
+Linux: grep 'Fixing PATH' ~/.config/Witsy/logs/main.log | tail -1
 ```
 
 The output should contain a list of directories separated by `:`. Example:
@@ -48,7 +49,8 @@ The output should contain a list of directories separated by `:`. Example:
 Check if the location of `bunx` (`/opt/homebrew/bin` in our example) is included in that list. An easy way do that is (replace `/opt/homebrew/bin` with the result of your `which` command):
 
 ```
-grep 'Fixing PATH' ~/Library/Logs/Witsy/main.log | tail -1 | grep /opt/homebrew/bin
+macOS: grep 'Fixing PATH' ~/Library/Logs/Witsy/main.log | tail -1 | grep /opt/homebrew/bin
+Linux: grep 'Fixing PATH' ~/.config/Witsy/logs/main.log | tail -1 | grep /opt/homebrew/bin
 ```
 
 If the output of that command is empty it means that your `PATH` variable does not contain the location and that your shell is doing something more to find `bunx`. That is often the case when you are using [`nvm`](https://github.com/nvm-sh/nvm). In that case, you need to add the location of `bunx` to your global `PATH`. Given that this depends on your shell, this goes beyond this article. Google should help you there.

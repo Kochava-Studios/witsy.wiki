@@ -4,10 +4,8 @@ The Debug Console is a helpful tool to help you understand what is going on when
 
 ### Opening the Debug Console
 
-You can open the Debug Console from the Model Settings panel accessible through this icon: 
-<img width="31" alt="image" src="https://github.com/user-attachments/assets/ae2a6790-2973-4435-8d64-2be5dec78dde" />.
-
-The link to open the Debug Console is located at the bottom of the Model Settings panel.
+You can open the Debug Console from the lower left corner of the main window:
+<img width="24" src="https://icons.getbootstrap.com/assets/icons/activity.svg" />
 
 ### Debug Console Contents
 

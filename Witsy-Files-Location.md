@@ -20,6 +20,9 @@ In this folder you will find:
 |`docrepo`|Vector databases of all document repositories|
 |`memory`|Vector database for the long term memory plugin|
 
+If you want to backup your full history, you should backup `history.json` and the `images` folder together.
+
+
 ## Logs
 
 Witsy log file (`main.log`) is located in the following folders:

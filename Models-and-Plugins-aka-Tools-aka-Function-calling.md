@@ -1,18 +1,18 @@
 ### About Models and Tools
 
-Models **must** have been specifically trained in order to be able to use tools (aka plugins in Witsy). While most closed-source models from large providers are trained for that purpose, this is not necessarily the case with open-source models and therefore the models available through Ollama. If you are interested in reading about this topic, you can refer to:
+Models **must** have been specifically trained in order to be able to use tools (aka plugins in Witsy). While most closed-source models from large providers are trained for that purpose, this is not necessarily the case with open-source models and therefore the models available through Ollama, LMStudio, OpenRouter or other providers. If you are interested in reading about this topic, you can refer to:
 * https://arxiv.org/abs/2302.04761
 * https://cameronrwolfe.substack.com/p/teaching-language-models-to-use-tools
 
 ### Selecting a tool-compatible model
 
-The first thing to check is that you are using a model that has been trained to use tools: in the [Ollama Models Library](https://ollama.com/search), such models carry a purple `tools` badge. You can also filter the list at the top by clicking the rounded `Tools` button. Examples:
+The first thing to check is that you are using a model that has been trained to use tools: for instance, in the [Ollama Models Library](https://ollama.com/search), such models carry a purple `tools` badge. You can also filter the list at the top by clicking the rounded `Tools` button. Examples:
 * Model that supports tools: https://ollama.com/library/qwq
 * Model that **does not support** tools: https://ollama.com/library/gemma3
 
 ### There is always a "but..."
 
-But despite some Ollama models being advertised as being able to use tools, models are able to do that with more or less success based on the quality of their training, and their inherent capabilities (linked to their size most notably).
+But despite models being advertised as being able to use tools, models are able to do that with more or less success based on the quality of their training, and their inherent capabilities (linked to their size most notably).
 
 In order to use a tool, a model has to be able to do three things:
 1. Decide to use a tool

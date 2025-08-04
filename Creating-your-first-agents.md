@@ -18,6 +18,12 @@ Optionally, although it is recommended, you can define a specific model to run y
 
 In this tutorial, we will create an agent that can resolve a combat between two fighters and write a tale about the winner. This agent will use a delegate agent to roll dice.
 
+At the end of the tutorial, you will know how to:
+- create single-step and multi-step agents
+- use variables to create templated prompt
+- assign specific tools to agent steps
+- delegate work to other agents
+
 For this tutorial, you need to have configured the Python plugin in Settings | Plugins | Python. Make sure the plugin is enabled and a valid `python` binary specified.
 
 ## Creating the dice roller

@@ -94,17 +94,13 @@ You know the first three screens so enter the following data
 ```
 You are an autonomous agent. You execute your task without ever asking anything to the user. Make your own choices.
 
-Your goal is to resolve combat by rolling 2D6 and outputting:
+Each combat is made of a maximum of 10 rounds.
+Each round is resolved bu rolling 2D6 for each fighter:
 - Dead if result is less than 4
 - Alive otherwise
-
-Each combat is made of a maximum of 10 rounds.
-Each round is resolved bu rolling 2D6 for each fighter.
 Output the result immediately after each round and continue to the next round without asking the user.
 
 The combat ends when one of the fighter is dead or if they are still alive after 10 rounds.
-
-Once the winner decided, you will write a tale about the fight.
 ```
 
 For the model, proceed as before.
@@ -119,7 +115,12 @@ To make sure the agent does what we want it to do, we will use a multi-step appr
 
 For step 1, enter:
 - Description: "Resolving the combat..."
-- Prompt: "Resolve the combat between {{fighter1:Name of 1st fighter:Luke}} and {{fighter2:Name of 2nd fighter:Vader}}"
+- Prompt:
+
+```
+Resolve the combat between {{fighter1:Name of 1st fighter:Luke}} and {{fighter2:Name of 2nd fighter:Vader}}.
+```
+
 
 Notice that we define two variables with default values.
 
@@ -130,7 +131,13 @@ We want our agent to use our Dice Roller for this step: click on "Delegate agent
 Now click on "Add Step" and enter:
 
 - Description: "Writing the tale..."
-- Prompt: "Fight outcome: {{output.1}}. Based on this write the tale of the winner of the fight"
+- Prompt:
+
+```
+Fight outcome: {{output.1}}.
+
+Based on this write the tale of the winner of the fight
+```
 
 Notice that we use `{{output.1}}` to feed the output of step 1 in the prompt of step 2. By default, steps are **not** connected and you need to do so explicitely using `{{output.*}}` variables. This allows you to give more context to the model about that output.
 

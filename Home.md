@@ -4,7 +4,7 @@
 ### Tutorials
 
 * [Folder default chat options](https://github.com/nbonamy/witsy/wiki/Folder-default-chat-options)
-* [Creating your first agents]((https://github.com/nbonamy/witsy/wiki/Creating-your-first-agents))
+* [Creating your first agents](https://github.com/nbonamy/witsy/wiki/Creating-your-first-agents)
 
 ### Troubleshooting
 

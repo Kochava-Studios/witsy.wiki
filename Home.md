@@ -15,3 +15,4 @@
 ### Miscellaneous
 
 * [Witsy files locations](https://github.com/nbonamy/witsy/wiki/Witsy-Files-Location)
+* [Agents JSON format](https://github.com/nbonamy/witsy/wiki/Agents-JSON-format)

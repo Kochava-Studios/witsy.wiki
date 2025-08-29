@@ -16,3 +16,4 @@
 
 * [Witsy files locations](https://github.com/nbonamy/witsy/wiki/Witsy-Files-Location)
 * [Agents JSON format](https://github.com/nbonamy/witsy/wiki/Agents-JSON-format)
+* [Contributor License Agreement](https://github.com/nbonamy/witsy/wiki/Contributor-License-Agreement)

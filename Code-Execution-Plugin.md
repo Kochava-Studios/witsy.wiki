@@ -133,19 +133,56 @@ The plugin supports sophisticated variable substitution:
 
 ### Error Handling and Model Guidance
 
-Since it's impossible to predict the structure of objects returned by arbitrary MCP calls, the plugin provides **enhanced error messages** to guide the model toward self-correction:
+Since it's impossible to predict the structure of objects returned by arbitrary MCP calls, the plugin provides **JSON schemas in error messages** to guide the model toward self-correction.
 
-```
-Failed to resolve '{{get_data.nonexistent}}' at 'nonexistent':
-Available in get_data: object with keys: ['status', 'count', 'items']
+#### Schema-Based Error Messages
+
+When a variable resolution error occurs (e.g., accessing a non-existent property or an out-of-bounds array index), the plugin returns the **complete JSON schema** of the actual result structure. This schema uses Witsy's lightweight "simple JSON schema" format (see [Agents JSON format](https://github.com/nbonamy/witsy/wiki/Agents-JSON-format)):
+
+```json
+{
+  "status": "string",
+  "count": "number",
+  "items": ["string"]
+}
 ```
 
+For example, if the model tries to access `{{get_data.nonexistent}}`, the error message includes:
 ```
-Failed to resolve '{{step1.items.5}}' at index '5':
-Array step1.items has length 3 (valid indices: 0-2)
+Failed to resolve variables in "{"value":"{{get_data.nonexistent}}"}" for step "use_data".
+Expected schema for "tool1":
+{
+  "status": "string",
+  "count": "number",
+  "items": []
+}
 ```
 
-These descriptive errors allow the model to see the actual data structure and adjust its program accordingly on subsequent attempts.
+This approach provides the model with the complete, accurate structure of the data, allowing it to correct its variable references on the next attempt.
+
+#### Schema Persistence and Proactive Delivery
+
+The plugin implements **schema learning** to reduce trial-and-error:
+
+1. **Schema Generation**: Every time a tool executes successfully, the plugin automatically generates a simple JSON schema from the actual result
+2. **Persistent Storage**: Schemas are saved to disk (`code_exec.json` in the app's userData directory) and persist across sessions
+3. **Proactive Delivery**: When the model calls `code_exec_get_tools_info`, the response includes `result_schema` fields for any tools that have been executed before
+
+Example `get_tools_info` response:
+```json
+{
+  "tools_info": [
+    {
+      "name": "asana_get_tasks",
+      "description": "Retrieves tasks from Asana...",
+      "parameters": { ... },
+      "result_schema": "{\"data\":[{\"gid\":\"string\",\"name\":\"string\"}]}"
+    }
+  ]
+}
+```
+
+This means after the first successful execution of a tool, the model can see the expected output structure **before** writing programs that reference it, significantly reducing variable resolution errors.
 
 ### Result Unwrapping
 
@@ -285,7 +322,9 @@ Planned improvements include:
 - **Hardening variable substitution**: Improve the robustness and reliability of the variable resolution logic to handle more edge cases gracefully
 - **Better result visibility**: Provide the model with summary information about what was accomplished at each step, rather than just a boolean success/failure indicator
 - **Error handling control**: Implement the `on_error` parameter described in system instructions to allow workflows to continue on failure or abort as needed
-- **Learning from execution**: Record the structure of tool response payloads after successful calls and integrate this information into `code_exec_get_tools_info` responses, reducing trial-and-error by providing the model with actual response schemas
 - **Workflow constraints**: Define and enforce practical limits on workflow size (max steps), execution time (timeouts), and resource usage
+
+**Completed Enhancements:**
+- ✅ **Schema learning** (implemented): The plugin now automatically captures JSON schemas from tool results and provides them in `get_tools_info` responses, dramatically reducing variable resolution errors
 
 Despite these limitations, the code execution plugin provides significant value for multi-step operations, dramatically reducing token usage while maintaining the reliability of tool chaining.
